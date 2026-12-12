@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stroke Assessment Proforma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>STROKE ASSESSMENT PROFORMA</h1>
+    <h3>DEPARTMENT OF PHYSICAL MEDICINE AND REHABILITATION</h3>
+</header>
+
+<main class="container">
+
+    <!-- PATIENT REGISTRATION -->
+    <section id="registrationScreen" class="screen">
+        <h2>Patient Details</h2>
+
+        <form id="patientForm">
+
+            <div class="patient-registration-grid">
+
+                <div>
+                    <label>Name</label>
+                    <input type="text" name="name">
+                </div>
+
+                <div>
+                    <label>Age / Sex</label>
+                    <input type="text" name="ageSex">
+                </div>
+
+                <div>
+                    <label>IP / OP No.</label>
+                    <input type="text" name="ipOpNo">
+                </div>
+
+                <div>
+                    <label>Date of Onset</label>
+                    <input type="date" name="onsetDate">
+                </div>
+
+                <div>
+                    <label>Date of Assessment</label>
+                    <input type="date" name="assessmentDate">
+                </div>
+
+                <div>
+                    <label>Post-stroke Duration</label>
+                    <input type="text" name="duration">
+                </div>
+
+                <div>
+                    <label>Diagnosis</label>
+                    <input type="text" name="diagnosis">
+                </div>
+
+                <div>
+                    <label>Dominant Hand</label>
+                    <select name="dominantHand">
+                        <option value="">Select</option>
+                        <option>Right</option>
+                        <option>Left</option>
+                        <option>Ambidextrous</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Referring Unit</label>
+                    <input type="text" name="referringUnit">
+                </div>
+
+                <div>
+                    <label>Bed / Ward No.</label>
+                    <input type="text" name="bedWard">
+                </div>
+
+            </div>
+
+            <button type="submit">Save & Next</button>
+        </form>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardScreen" class="screen hidden">
+
+        <h2>Assessment Dashboard</h2>
+
+        <div class="patient-box">
+
+            <div class="patient-box-heading">
+                <h3>Patient Details</h3>
+
+                <button type="button"
+                        id="editPatientButton"
+                        class="secondary">
+                    Edit Patient Details
+                </button>
+            </div>
+
+            <div id="patientSummary"></div>
+        </div>
+
+        <h3>Assessment Sections</h3>
+
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="progressText">0 of 10 sections completed</p>
+
+        <div id="sectionCards" class="section-grid"></div>
+
+    </section>
+
+
+    <!-- ASSESSMENT FORM -->
+    <section id="assessmentScreen" class="screen hidden">
+
+        <h2 id="sectionTitle"></h2>
+
+        <p id="sectionCounter"></p>
+
+        <form id="assessmentForm">
+            <div id="assessmentContent"></div>
+        </form>
+
+        <div class="button-row">
+
+            <button type="button"
+                    id="backDashboardButton"
+                    class="secondary">
+                Dashboard
+            </button>
+
+            <button type="button"
+                    id="previousButton"
+                    class="secondary">
+                Previous
+            </button>
+
+            <button type="button"
+                    id="saveSectionButton">
+                Save Section
+            </button>
+
+            <button type="button"
+                    id="nextButton">
+                Save & Next
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    DEPARTMENT OF PHYSICAL MEDICINE AND REHABILITATION
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,422 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f2f2f2;
+    color: #222;
+    font-family: "Times New Roman", serif;
+    font-size: 15px;
+}
+
+header {
+    background: white;
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 2px solid #333;
+}
+
+header h1 {
+    margin: 0 0 7px;
+    font-size: 25px;
+}
+
+header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen h2 {
+    font-size: 21px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 10px;
+}
+
+.screen h3 {
+    font-size: 17px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #999;
+    border-radius: 2px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+button {
+    padding: 10px 17px;
+    border: 1px solid #254e70;
+    border-radius: 3px;
+    background: #254e70;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #18364f;
+}
+
+button.secondary {
+    background: #666;
+    border-color: #666;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* PATIENT REGISTRATION */
+
+.patient-registration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 22px 0;
+}
+
+/* PATIENT DETAILS */
+
+.patient-box {
+    padding: 15px;
+    border: 1px solid #999;
+    background: #fafafa;
+    margin: 20px 0;
+}
+
+.patient-box-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.patient-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.patient-detail {
+    border-bottom: 1px solid #ddd;
+    padding: 8px 0;
+}
+
+.patient-detail strong {
+    display: block;
+}
+
+/* DASHBOARD */
+
+.progress-container {
+    height: 13px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: #39734b;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.section-card {
+    min-height: 65px;
+    padding: 15px;
+    text-align: left;
+    background: white;
+    color: #222;
+    border: 1px solid #999;
+    font-weight: bold;
+}
+
+.section-card:hover {
+    background: #edf2f6;
+    color: #222;
+}
+
+.section-card.completed {
+    border-left: 5px solid #39734b;
+}
+
+.section-card span {
+    display: block;
+    margin-top: 5px;
+    font-weight: normal;
+    font-size: 13px;
+}
+
+/* FORM FIELDS */
+
+.form-field {
+    margin: 15px 0;
+}
+
+.form-field > label {
+    margin-bottom: 7px;
+}
+
+.field-line {
+    border: none;
+    border-bottom: 1px solid #777;
+    border-radius: 0;
+    padding: 6px 2px;
+    outline: none;
+}
+
+.field-line:focus {
+    border-bottom: 2px solid #254e70;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 17px;
+    margin: 7px 0 13px;
+}
+
+.checkbox-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.checkbox-option input {
+    width: auto;
+    margin: 0;
+}
+
+.inline-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.inline-fields .form-field {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* ORIGINAL SUBHEADINGS */
+
+.form-subheading {
+    font-weight: bold;
+    font-style: normal;
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+/* KEEP THE ORIGINAL SPEECH AND LANGUAGE STYLE */
+
+.form-subheading.italic {
+    font-style: italic;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 14px;
+}
+
+th,
+td {
+    border: 1px solid #777;
+    padding: 7px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #eee;
+}
+
+table input,
+table select {
+    min-width: 50px;
+    padding: 5px;
+}
+
+.table-input {
+    width: 100%;
+    min-width: 45px;
+    border: none;
+    border-bottom: 1px solid #aaa;
+    border-radius: 0;
+    padding: 5px;
+}
+
+.table-checkbox {
+    width: auto;
+}
+
+.reference-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* CLINICAL SUMMARY */
+
+.severity-results {
+    border: 1px solid #999;
+    padding: 12px;
+    margin: 12px 0 20px;
+    background: #fafafa;
+}
+
+.severity-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 3px;
+    border-bottom: 1px solid #ddd;
+}
+
+.severity-row:last-child {
+    border-bottom: none;
+}
+
+.severity-result {
+    font-weight: bold;
+}
+
+.overall-result {
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* NAVIGATION */
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 700px) {
+
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .patient-registration-grid,
+    .section-grid,
+    .patient-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-box-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .checkbox-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .severity-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+
+    body {
+        background: white;
+        font-size: 12px;
+    }
+
+    header {
+        border-bottom: 2px solid black;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 5px;
+        border: none;
+    }
+
+    button,
+    footer {
+        display: none !important;
+    }
+
+    #registrationScreen,
+    #dashboardScreen {
+        display: none !important;
+    }
+
+    #assessmentScreen {
+        display: block !important;
+    }
+
+    #assessmentScreen .button-row {
+        display: none !important;
+    }
+
+    .form-field,
+    table,
+    .severity-results {
+        break-inside: avoid;
+    }
+}
