@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -248,8 +247,6 @@ button:disabled {
     margin-bottom: 7px;
 }
 
-/* KEEP THE ORIGINAL SPEECH AND LANGUAGE STYLE */
-
 .form-subheading.italic {
     font-style: italic;
 }
@@ -330,6 +327,21 @@ table select {
     margin-top: 12px;
 }
 
+/* GAIT CHARACTERISTICS */
+
+.gait-ambulant-fields {
+    margin-top: 10px;
+}
+
+.gait-ambulant-fields .inline-fields {
+    align-items: flex-start;
+}
+
+.gait-ambulant-fields .form-field {
+    flex: 1;
+    min-width: 180px;
+}
+
 /* NAVIGATION */
 
 .button-row {
@@ -373,6 +385,15 @@ footer {
     .severity-row {
         flex-direction: column;
         gap: 4px;
+    }
+
+    .inline-fields {
+        flex-direction: column;
+    }
+
+    .inline-fields .form-field {
+        width: 100%;
+        min-width: 100%;
     }
 }
 

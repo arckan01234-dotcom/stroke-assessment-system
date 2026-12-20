@@ -1,5 +1,4 @@
 
-document.addEventListener("DOMContentLoaded", function () {
 
     // ==========================================
     // 1. APPLICATION DATA
@@ -340,6 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return `
 
             ${textField("Pulse rate / rhythm:", "pulseRate")}
+
             ${textField(
                 "Blood pressure (both upper limbs):",
                 "bloodPressure"
@@ -369,21 +369,52 @@ document.addEventListener("DOMContentLoaded", function () {
                 "gcs"
             )}
 
-            ${checkboxField("", "orientation", [
-                "Oriented to time",
-                "Oriented to place",
-                "Oriented to person"
-            ])}
+            ${subheading("Orientation", true)}
+
+            <div class="inline-fields">
+
+                ${selectField("Time", "orientationTime", [
+                    "Oriented",
+                    "Not Oriented"
+                ])}
+
+                ${selectField("Place", "orientationPlace", [
+                    "Oriented",
+                    "Not Oriented"
+                ])}
+
+                ${selectField("Person", "orientationPerson", [
+                    "Oriented",
+                    "Not Oriented"
+                ])}
+
+            </div>
 
             ${textField(
                 "Attention and concentration:",
                 "attentionConcentration"
             )}
 
-            ${textField(
-                "Memory — immediate / recent / remote:",
-                "memory"
-            )}
+            ${subheading("Memory", true)}
+
+            <div class="inline-fields">
+
+                ${selectField("Immediate", "memoryImmediate", [
+                    "Intact",
+                    "Not Intact"
+                ])}
+
+                ${selectField("Recent", "memoryRecent", [
+                    "Intact",
+                    "Not Intact"
+                ])}
+
+                ${selectField("Remote", "memoryRemote", [
+                    "Intact",
+                    "Not Intact"
+                ])}
+
+            </div>
 
             ${subheading("Speech and Language", true)}
 
@@ -489,9 +520,7 @@ document.addEventListener("DOMContentLoaded", function () {
         html += `</tbody></table></div>`;
         return html;
     }
-
-
-    // ==========================================
+        // ==========================================
     // 10. SECTION V - MOTOR SYSTEM
     // ==========================================
 
@@ -548,7 +577,7 @@ document.addEventListener("DOMContentLoaded", function () {
             ${textField("", "wastingDetails")}
 
             ${clinicalTable(
-                "Tone — Modified Ashworth Scale (0–4)",
+                "Spasticity – Modified Ashworth Scale (0–4)",
                 ["Muscle Group", "Right", "Left", "Remarks"],
                 toneRows,
                 "tone"
@@ -612,27 +641,58 @@ document.addEventListener("DOMContentLoaded", function () {
 
             ${subheading("Superficial Sensation", true)}
 
-            ${checkboxField("", "superficialSensation", [
-                "Touch intact",
-                "Pain intact",
-                "Temperature intact"
+            ${selectField("Touch", "superficialTouch", [
+                "Intact",
+                "Impaired",
+                "Absent"
+            ])}
+
+            ${selectField("Pain", "superficialPain", [
+                "Intact",
+                "Impaired",
+                "Absent"
+            ])}
+
+            ${selectField("Temperature", "superficialTemperature", [
+                "Intact",
+                "Impaired",
+                "Absent"
             ])}
 
             ${textField("Deficits (site and side):", "sensoryDeficits")}
 
             ${subheading("Deep Sensation", true)}
 
-            ${checkboxField("", "deepSensation", [
-                "Joint position sense intact",
-                "Vibration sense intact"
+            ${selectField("Joint Position Sense", "jointPositionSense", [
+                "Intact",
+                "Impaired",
+                "Absent"
+            ])}
+
+            ${selectField("Vibration Sense", "vibrationSense", [
+                "Intact",
+                "Impaired",
+                "Absent"
             ])}
 
             ${subheading("Cortical Sensation", true)}
 
-            ${checkboxField("", "corticalSensation", [
-                "Stereognosis intact",
-                "Graphesthesia intact",
-                "Two-point discrimination intact"
+            ${selectField("Stereognosis", "stereognosis", [
+                "Intact",
+                "Impaired",
+                "Absent"
+            ])}
+
+            ${selectField("Graphesthesia", "graphesthesia", [
+                "Intact",
+                "Impaired",
+                "Absent"
+            ])}
+
+            ${selectField("Two-Point Discrimination", "twoPointDiscrimination", [
+                "Intact",
+                "Impaired",
+                "Absent"
             ])}
         `;
     }
@@ -645,11 +705,80 @@ document.addEventListener("DOMContentLoaded", function () {
     function cerebellarSection() {
         return `
 
-            ${checkboxField("", "cerebellarTests", [
-                "Finger-nose test normal",
-                "Heel-shin test normal",
-                "Dysdiadochokinesia absent"
-            ])}
+            ${subheading("Cerebellar Tests", true)}
+
+            <div class="reference-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Right</th>
+                            <th>Left</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Finger-Nose Test</td>
+                            <td>
+                                <select name="cerebellarFingerNoseRight">
+                                    <option value="">Select</option>
+                                    <option>Normal</option>
+                                    <option>Abnormal</option>
+                                    <option>Not Elicitable</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="cerebellarFingerNoseLeft">
+                                    <option value="">Select</option>
+                                    <option>Normal</option>
+                                    <option>Abnormal</option>
+                                    <option>Not Elicitable</option>
+                                </select>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Heel-Shin Test</td>
+                            <td>
+                                <select name="cerebellarHeelShinRight">
+                                    <option value="">Select</option>
+                                    <option>Normal</option>
+                                    <option>Abnormal</option>
+                                    <option>Not Elicitable</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="cerebellarHeelShinLeft">
+                                    <option value="">Select</option>
+                                    <option>Normal</option>
+                                    <option>Abnormal</option>
+                                    <option>Not Elicitable</option>
+                                </select>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Dysdiadochokinesia</td>
+                            <td>
+                                <select name="cerebellarDysdiadochokinesiaRight">
+                                    <option value="">Select</option>
+                                    <option>Normal</option>
+                                    <option>Abnormal</option>
+                                    <option>Not Elicitable</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select name="cerebellarDysdiadochokinesiaLeft">
+                                    <option value="">Select</option>
+                                    <option>Normal</option>
+                                    <option>Abnormal</option>
+                                    <option>Not Elicitable</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             ${textField(
                 "Trunk balance (sitting / standing):",
@@ -689,7 +818,11 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="reference-table">
             <table>
                 <thead>
-                    <tr><th>Scale</th><th>Score</th><th>Remarks</th></tr>
+                    <tr>
+                        <th>Scale</th>
+                        <th>Score</th>
+                        <th>Remarks</th>
+                    </tr>
                 </thead>
                 <tbody>
         `;
@@ -798,7 +931,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // BBT - Box and Block Test
-        // Corrected: score 40 is included in Mild.
+        // Score 40 is included in Mild.
 
         if (scaleName === "BBT") {
             if (value === null) return "Not entered";
@@ -907,108 +1040,125 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==========================================
-// 18. SECTION X - SUMMARY
-// ==========================================
+    // 18. SECTION X - SUMMARY
+    // ==========================================
 
-function summarySection() {
-    const scores = getFunctionalScores();
+    function summarySection() {
+        const scores = getFunctionalScores();
 
-    let scoreHTML = "";
+        let scoreHTML = "";
 
-    Object.keys(scores).forEach(function (name) {
-        scoreHTML += `
-            <div class="severity-row">
-                <span>${name}</span>
-                <span class="severity-result">${scores[name]}</span>
+        Object.keys(scores).forEach(function (name) {
+            scoreHTML += `
+                <div class="severity-row">
+                    <span>${name}</span>
+                    <span class="severity-result">${scores[name]}</span>
+                </div>
+            `;
+        });
+
+        return `
+
+            <h3>Clinical summary:</h3>
+
+            <div class="form-subheading">
+                Clinical Severity Scales
+            </div>
+
+            <div class="severity-results">
+                ${scoreHTML}
+            </div>
+
+            <div class="form-subheading">
+                Gait Characteristics
+            </div>
+
+            ${selectField("Ambulation", "ambulationStatus", [
+                "Ambulant",
+                "Not Ambulant"
+            ])}
+
+            <div id="gaitAmbulantFields" class="gait-ambulant-fields hidden">
+
+                <div class="inline-fields">
+
+                    <div class="form-field">
+                        <label>Speed (m/s)</label>
+                        <input
+                            type="number"
+                            name="gaitSpeed"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter speed">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Cadence (steps/min)</label>
+                        <input
+                            type="number"
+                            name="gaitCadence"
+                            min="0"
+                            step="1"
+                            placeholder="Enter cadence">
+                    </div>
+
+                </div>
+
+                ${selectField("Stride Length", "strideLength", [
+                    "Normal",
+                    "Abnormal"
+                ])}
+
+                <button type="button" id="calculateGaitButton">
+                    Calculate Gait Severity
+                </button>
+
+                <div class="severity-results">
+                    <div class="severity-row">
+                        <span>Gait Severity</span>
+                        <strong id="gaitSeverityResult">
+                            Not calculated
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-subheading">
+                Upper Limb Function
+            </div>
+
+            ${radioField("Grip strength", "gripStrength", [
+                {
+                    label: "Normal / Near normal",
+                    value: "Normal"
+                },
+                {
+                    label: "Reduced",
+                    value: "Reduced"
+                },
+                {
+                    label: "Very poor",
+                    value: "Very poor"
+                }
+            ])}
+
+            <div class="severity-results">
+                <div class="severity-row">
+                    <span>Upper Limb Severity</span>
+                    <strong id="upperLimbSeverityResult">
+                        Not selected
+                    </strong>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label>Final diagnosis</label>
+                <textarea name="finalDiagnosis"></textarea>
             </div>
         `;
-    });
+    }
 
-    return `
-
-        <h3>Clinical summary:</h3>
-
-        <div class="form-subheading">
-            Clinical Severity Scales
-        </div>
-
-        <div class="severity-results">
-            ${scoreHTML}
-        </div>
-
-        <div class="form-subheading">
-            Gait Characteristics
-        </div>
-
-        <div class="inline-fields">
-            <div class="form-field">
-                <label>Speed (m/s)</label>
-                <input
-                    type="number"
-                    name="gaitSpeed"
-                    min="0"
-                    step="0.01"
-                    placeholder="Enter speed">
-            </div>
-
-            <div class="form-field">
-                <label>Cadence (steps/min)</label>
-                <input
-                    type="number"
-                    name="gaitCadence"
-                    min="0"
-                    step="1"
-                    placeholder="Enter cadence">
-            </div>
-        </div>
-
-        <button type="button" id="calculateGaitButton">
-            Calculate Gait Severity
-        </button>
-
-        <div class="severity-results">
-            <div class="severity-row">
-                <span>Gait Severity</span>
-                <strong id="gaitSeverityResult">
-                    Not calculated
-                </strong>
-            </div>
-        </div>
-
-        <div class="form-subheading">
-            Upper Limb Function
-        </div>
-
-        ${radioField("Grip strength", "gripStrength", [
-            {
-                label: "Normal / Near normal",
-                value: "Normal"
-            },
-            {
-                label: "Reduced",
-                value: "Reduced"
-            },
-            {
-                label: "Very poor",
-                value: "Very poor"
-            }
-        ])}
-
-        <div class="severity-results">
-            <div class="severity-row">
-                <span>Upper Limb Severity</span>
-                <strong id="upperLimbSeverityResult">
-                    Not selected
-                </strong>
-            </div>
-        </div>
-
-        <div class="form-field">
-            <label>Final diagnosis</label>
-            <textarea name="finalDiagnosis"></textarea>
-        </div>
-    `;
-}
     // ==========================================
     // 19. SECTION CONTENT
     // ==========================================
@@ -1032,193 +1182,74 @@ function summarySection() {
 
 
     // ==========================================
-    // 20. OPEN SECTION
-    // ==========================================
-
-    function openSection(index) {
-        currentSection = index;
-
-        showScreen("assessmentScreen");
-
-        document.getElementById("sectionTitle").textContent =
-            roman[index] + ". " + sectionNames[index];
-
-        document.getElementById("sectionCounter").textContent =
-            "Section " + (index + 1) + " of 10";
-
-        document.getElementById("assessmentContent").innerHTML =
-            getSectionHTML(index);
-
-        loadSectionData();
-
-        document.getElementById("previousButton").disabled =
-            index === 0;
-
-        document.getElementById("nextButton").textContent =
-            index === 9 ? "Save Section" : "Save & Next";
-
-        if (index === 9) {
-            setupSummaryCalculations();
-        }
-    }
-
-
-    // ==========================================
-    // 21. SUMMARY CALCULATION EVENTS
-    // ==========================================
-
-    function setupSummaryCalculations() {
-        const content = document.getElementById("assessmentContent");
-
-        const speedInput = content.querySelector('[name="gaitSpeed"]');
-        const cadenceInput = content.querySelector('[name="gaitCadence"]');
-        const calculateButton = document.getElementById("calculateGaitButton");
-        const gaitResult = document.getElementById("gaitSeverityResult");
-
-        const gripInputs = content.querySelectorAll('[name="gripStrength"]');
-        const upperResult = document.getElementById("upperLimbSeverityResult");
-
-        function updateGaitResult() {
-            const result = calculateGaitSeverity(
-                speedInput.value,
-                cadenceInput.value
-            );
-
-            gaitResult.textContent = result;
-
-            const saved = appData.sections[9]?.data || {};
-            saved.gaitSeverity = result;
-
-            appData.sections[9] = {
-                data: saved,
-                completed: false
-            };
-
-            saveData();
-        }
-
-        calculateButton.addEventListener("click", updateGaitResult);
-
-        function updateUpperLimbResult() {
-            const selected = content.querySelector(
-                '[name="gripStrength"]:checked'
-            );
-
-            let result = "Not selected";
-
-            if (selected) {
-                if (selected.value === "Normal") {
-                    result = "Mild";
-                } else if (selected.value === "Reduced") {
-                    result = "Moderate";
-                } else if (selected.value === "Very poor") {
-                    result = "Severe";
-                }
-            }
-
-            upperResult.textContent = result;
-        }
-
-        gripInputs.forEach(function (input) {
-            input.addEventListener("change", updateUpperLimbResult);
-        });
-
-        const saved = appData.sections[9]?.data || {};
-
-        if (saved.gaitSeverity) {
-            gaitResult.textContent = saved.gaitSeverity;
-        } else if (speedInput.value || cadenceInput.value) {
-            gaitResult.textContent = "Not calculated";
-        }
-
-        updateUpperLimbResult();
-    }
-
-
-    // ==========================================
-    // 22. COLLECT SECTION DATA
+    // 20. COLLECT FORM DATA
     // ==========================================
 
     function collectSectionData() {
-        const container = document.getElementById("assessmentContent");
+        const form = document.getElementById("assessmentForm");
         const data = {};
 
-        container.querySelectorAll("input, textarea, select").forEach(function (field) {
+        if (!form) return data;
 
-            if (field.type === "checkbox") {
-                if (!data[field.name]) {
-                    data[field.name] = [];
+        const elements = form.querySelectorAll("[name]");
+
+        elements.forEach(function (element) {
+            const name = element.name;
+
+            if (element.type === "checkbox") {
+                if (!Array.isArray(data[name])) {
+                    data[name] = [];
                 }
 
-                if (field.checked) {
-                    data[field.name].push(field.value || "checked");
+                if (element.checked) {
+                    data[name].push(element.value);
                 }
-
-            } else if (field.type === "radio") {
-                if (field.checked) {
-                    data[field.name] = field.value;
-                } else if (!(field.name in data)) {
-                    data[field.name] = "";
+            } 
+            else if (element.type === "radio") {
+                if (element.checked) {
+                    data[name] = element.value;
+                } else if (!(name in data)) {
+                    data[name] = "";
                 }
-
-            } else {
-                data[field.name] = field.value;
+            } 
+            else {
+                data[name] = element.value;
             }
         });
-
-        const previous = appData.sections[currentSection]?.data || {};
-
-        if (currentSection === 9 && previous.gaitSeverity) {
-            data.gaitSeverity = previous.gaitSeverity;
-        }
 
         return data;
     }
 
 
     // ==========================================
-    // 23. LOAD SECTION DATA
+    // 21. LOAD SECTION DATA
     // ==========================================
 
-    function loadSectionData() {
-        const saved = appData.sections[currentSection];
+    function loadSectionData(index) {
+        const savedData = appData.sections[index]?.data || {};
+        const form = document.getElementById("assessmentForm");
 
-        if (!saved || !saved.data) return;
+        if (!form) return;
 
-        const container = document.getElementById("assessmentContent");
+        form.querySelectorAll("[name]").forEach(function (element) {
+            const value = savedData[element.name];
 
-        Object.keys(saved.data).forEach(function (name) {
-            const fields = Array.from(
-                container.querySelectorAll("[name]")
-            ).filter(function (field) {
-                return field.name === name;
-            });
-
-            if (fields.length === 0) return;
-
-            const value = saved.data[name];
-
-            if (fields[0].type === "checkbox") {
-                fields.forEach(function (field) {
-                    field.checked =
-                        Array.isArray(value) &&
-                        value.includes(field.value || "checked");
-                });
-
-            } else if (fields[0].type === "radio") {
-                fields.forEach(function (field) {
-                    field.checked = field.value === value;
-                });
-
-            } else {
-                fields[0].value = value || "";
+            if (element.type === "checkbox") {
+                element.checked =
+                    Array.isArray(value) && value.includes(element.value);
+            } 
+            else if (element.type === "radio") {
+                element.checked = value === element.value;
+            } 
+            else if (value !== undefined && value !== null) {
+                element.value = value;
             }
         });
     }
 
 
     // ==========================================
-    // 24. SAVE SECTION
+    // 22. SAVE SECTION
     // ==========================================
 
     function saveSection() {
@@ -1228,222 +1259,349 @@ function summarySection() {
         };
 
         saveData();
-        updateProgress();
-        renderSectionCards();
+        updateDashboard();
+
+        return true;
     }
 
 
     // ==========================================
-    // 25. PATIENT DETAILS
+    // 23. GAIT AND SUMMARY CALCULATIONS
     // ==========================================
 
-    function showPatientDetails() {
-        const summary = document.getElementById("patientSummary");
-        summary.innerHTML = "";
+    function setupSummaryCalculations() {
+        const ambulation = document.querySelector(
+            '[name="ambulationStatus"]'
+        );
 
-        const grid = document.createElement("div");
-        grid.className = "patient-details-grid";
+        const gaitFields = document.getElementById(
+            "gaitAmbulantFields"
+        );
 
-        const labels = {
-            name: "Name",
-            ageSex: "Age / Sex",
-            ipOpNo: "IP / OP No.",
-            onsetDate: "Date of Onset",
-            assessmentDate: "Date of Assessment",
-            duration: "Post-stroke Duration",
-            diagnosis: "Diagnosis",
-            dominantHand: "Dominant Hand",
-            referringUnit: "Referring Unit",
-            bedWard: "Bed / Ward No."
-        };
+        const calculateButton = document.getElementById(
+            "calculateGaitButton"
+        );
 
-        Object.keys(labels).forEach(function (key) {
-            const item = document.createElement("div");
-            item.className = "patient-detail";
+        const gaitResult = document.getElementById(
+            "gaitSeverityResult"
+        );
 
-            const heading = document.createElement("strong");
-            heading.textContent = labels[key];
+        const gripResult = document.getElementById(
+            "upperLimbSeverityResult"
+        );
 
-            const value = document.createElement("span");
-            value.textContent = appData.patient[key] || "-";
+        if (!ambulation || !gaitFields) return;
 
-            item.appendChild(heading);
-            item.appendChild(value);
-            grid.appendChild(item);
-        });
-
-        summary.appendChild(grid);
-    }
-
-
-    // ==========================================
-    // 26. DASHBOARD SECTIONS
-    // ==========================================
-
-    function renderSectionCards() {
-        const container = document.getElementById("sectionCards");
-        container.innerHTML = "";
-
-        sectionNames.forEach(function (name, index) {
-            const card = document.createElement("button");
-            card.type = "button";
-            card.className = "section-card";
-
-            const completed =
-                appData.sections[index] &&
-                appData.sections[index].completed;
-
-            if (completed) {
-                card.classList.add("completed");
-            }
-
-            card.innerHTML = `
-                ${roman[index]}. ${name}
-                <span>${completed ? "Completed" : "Not completed"}</span>
-            `;
-
-            card.addEventListener("click", function () {
-                openSection(index);
-            });
-
-            container.appendChild(card);
-        });
-    }
-
-
-    // ==========================================
-    // 27. PROGRESS
-    // ==========================================
-
-    function updateProgress() {
-        let completed = 0;
-
-        for (let i = 0; i < 10; i++) {
-            if (
-                appData.sections[i] &&
-                appData.sections[i].completed
-            ) {
-                completed++;
+        function updateGaitVisibility() {
+            if (ambulation.value === "Ambulant") {
+                gaitFields.classList.remove("hidden");
+            } else {
+                gaitFields.classList.add("hidden");
             }
         }
 
+        ambulation.addEventListener("change", updateGaitVisibility);
+        updateGaitVisibility();
+
+        if (gaitResult) {
+            const savedGait = appData.sections[9]?.data?.gaitSeverity;
+
+            if (savedGait) {
+                gaitResult.textContent = savedGait;
+            }
+        }
+
+        if (calculateButton) {
+            calculateButton.addEventListener("click", function () {
+                const speed = document.querySelector(
+                    '[name="gaitSpeed"]'
+                )?.value;
+
+                const cadence = document.querySelector(
+                    '[name="gaitCadence"]'
+                )?.value;
+
+                const result = calculateGaitSeverity(speed, cadence);
+
+                if (gaitResult) {
+                    gaitResult.textContent = result;
+                }
+
+                const data = collectSectionData();
+                data.gaitSeverity = result;
+
+                appData.sections[9] = {
+                    data: data,
+                    completed: true
+                };
+
+                saveData();
+            });
+        }
+
+        const gripOptions = document.querySelectorAll(
+            '[name="gripStrength"]'
+        );
+
+        gripOptions.forEach(function (option) {
+            option.addEventListener("change", function () {
+                if (!gripResult) return;
+
+                if (option.value === "Normal") {
+                    gripResult.textContent = "Mild";
+                } else if (option.value === "Reduced") {
+                    gripResult.textContent = "Moderate";
+                } else if (option.value === "Very poor") {
+                    gripResult.textContent = "Severe";
+                }
+            });
+        });
+
+        const selectedGrip = document.querySelector(
+            '[name="gripStrength"]:checked'
+        );
+
+        if (selectedGrip && gripResult) {
+            if (selectedGrip.value === "Normal") {
+                gripResult.textContent = "Mild";
+            } else if (selectedGrip.value === "Reduced") {
+                gripResult.textContent = "Moderate";
+            } else {
+                gripResult.textContent = "Severe";
+            }
+        }
+    }
+
+
+    // ==========================================
+    // 24. OPEN ASSESSMENT SECTION
+    // ==========================================
+
+    function openSection(index) {
+        if (index < 0 || index >= sectionNames.length) return;
+
+        currentSection = index;
+
+        document.getElementById("sectionTitle").textContent =
+            "SECTION " + roman[index] + " – " + sectionNames[index];
+
+        document.getElementById("sectionCounter").textContent =
+            "Section " + (index + 1) + " of 10";
+
+        document.getElementById("assessmentContent").innerHTML =
+            getSectionHTML(index);
+
+        loadSectionData(index);
+
+        showScreen("assessmentScreen");
+
+        setupSummaryCalculations();
+
+        document.getElementById("previousButton").disabled =
+            index === 0;
+
+        document.getElementById("nextButton").textContent =
+            index === 9 ? "Save & Dashboard" : "Save & Next";
+    }
+
+
+    // ==========================================
+    // 25. PATIENT SUMMARY
+    // ==========================================
+
+    function updatePatientSummary() {
+        const container = document.getElementById("patientSummary");
+
+        if (!container) return;
+
+        const fields = [
+            ["Name", "name"],
+            ["Age / Sex", "ageSex"],
+            ["IP / OP No.", "ipOpNo"],
+            ["Date of Onset", "onsetDate"],
+            ["Date of Assessment", "assessmentDate"],
+            ["Post-stroke Duration", "duration"],
+            ["Diagnosis", "diagnosis"],
+            ["Dominant Hand", "dominantHand"],
+            ["Referring Unit", "referringUnit"],
+            ["Bed / Ward No.", "bedWard"]
+        ];
+
+        container.innerHTML = "";
+
+        fields.forEach(function (field) {
+            const item = document.createElement("p");
+            const label = document.createElement("strong");
+
+            label.textContent = field[0] + ": ";
+
+            item.appendChild(label);
+            item.appendChild(
+                document.createTextNode(appData.patient[field[1]] || "—")
+            );
+
+            container.appendChild(item);
+        });
+    }
+
+
+    // ==========================================
+    // 26. UPDATE DASHBOARD
+    // ==========================================
+
+    function updateDashboard() {
+        const cards = document.getElementById("sectionCards");
+
+        if (!cards) return;
+
+        cards.innerHTML = "";
+
+        let completedCount = 0;
+
+        sectionNames.forEach(function (name, index) {
+            const completed =
+                appData.sections[index]?.completed === true;
+
+            if (completed) completedCount++;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "section-card";
+
+            button.innerHTML = `
+                <strong>SECTION ${roman[index]}</strong>
+                <span>${name}</span>
+                <small>${completed ? "Completed" : "Not completed"}</small>
+            `;
+
+            button.addEventListener("click", function () {
+                openSection(index);
+            });
+
+            cards.appendChild(button);
+        });
+
+        const progress = (completedCount / 10) * 100;
+
         document.getElementById("progressBar").style.width =
-            (completed / 10 * 100) + "%";
+            progress + "%";
 
         document.getElementById("progressText").textContent =
-            completed + " of 10 sections completed";
+            completedCount + " of 10 sections completed";
+
+        updatePatientSummary();
     }
 
 
     // ==========================================
-    // 28. SHOW DASHBOARD
+    // 27. APPLICATION INITIALISATION
     // ==========================================
 
-    function showDashboard() {
-        showScreen("dashboardScreen");
-        showPatientDetails();
-        renderSectionCards();
-        updateProgress();
-    }
+    document.addEventListener("DOMContentLoaded", function () {
 
+        loadData();
 
-    // ==========================================
-    // 29. PATIENT REGISTRATION
-    // ==========================================
+        const patientForm = document.getElementById("patientForm");
 
-    const patientForm = document.getElementById("patientForm");
+        // Patient registration
 
-    patientForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+        patientForm.addEventListener("submit", function (event) {
+            event.preventDefault();
 
-        const formData = new FormData(patientForm);
-        appData.patient = Object.fromEntries(formData.entries());
+            const formData = new FormData(patientForm);
 
-        saveData();
-        showDashboard();
-    });
+            appData.patient = {};
 
-    function fillPatientForm() {
-        Object.keys(appData.patient).forEach(function (key) {
-            const field = patientForm.elements.namedItem(key);
+            formData.forEach(function (value, key) {
+                appData.patient[key] = value;
+            });
 
-            if (field) {
-                field.value = appData.patient[key] || "";
-            }
+            saveData();
+
+            updateDashboard();
+
+            showScreen("dashboardScreen");
         });
-    }
 
-    document.getElementById("editPatientButton")
-        .addEventListener("click", function () {
-            fillPatientForm();
+
+        // Edit patient details
+
+        document.getElementById("editPatientButton")
+            .addEventListener("click", function () {
+
+                Object.keys(appData.patient).forEach(function (key) {
+                    const field = patientForm.elements.namedItem(key);
+
+                    if (field) {
+                        field.value = appData.patient[key];
+                    }
+                });
+
+                showScreen("registrationScreen");
+            });
+
+
+        // Save section
+
+        document.getElementById("saveSectionButton")
+            .addEventListener("click", function () {
+
+                saveSection();
+
+                alert("Section saved successfully.");
+            });
+
+
+        // Next section
+
+        document.getElementById("nextButton")
+            .addEventListener("click", function () {
+
+                saveSection();
+
+                if (currentSection < 9) {
+                    openSection(currentSection + 1);
+                } else {
+                    updateDashboard();
+                    showScreen("dashboardScreen");
+                }
+            });
+
+
+        // Previous section
+
+        document.getElementById("previousButton")
+            .addEventListener("click", function () {
+
+                saveSection();
+
+                if (currentSection > 0) {
+                    openSection(currentSection - 1);
+                }
+            });
+
+
+        // Return to dashboard
+
+        document.getElementById("backDashboardButton")
+            .addEventListener("click", function () {
+
+                saveSection();
+
+                updateDashboard();
+
+                showScreen("dashboardScreen");
+            });
+
+
+        // Initial screen
+
+        if (appData.patient && Object.keys(appData.patient).length > 0) {
+            updateDashboard();
+            showScreen("dashboardScreen");
+        } else {
             showScreen("registrationScreen");
-        });
+        }
 
-
-    // ==========================================
-    // 30. SAVE SECTION BUTTON
-    // ==========================================
-
-    document.getElementById("saveSectionButton")
-        .addEventListener("click", function () {
-            saveSection();
-            alert("Section saved successfully.");
-        });
-
-
-    // ==========================================
-    // 31. NEXT BUTTON
-    // ==========================================
-
-    document.getElementById("nextButton")
-        .addEventListener("click", function () {
-            saveSection();
-
-            if (currentSection < 9) {
-                openSection(currentSection + 1);
-            } else {
-                alert("All sections saved.");
-                showDashboard();
-            }
-        });
-
-
-    // ==========================================
-    // 32. PREVIOUS BUTTON
-    // ==========================================
-
-    document.getElementById("previousButton")
-        .addEventListener("click", function () {
-            saveSection();
-
-            if (currentSection > 0) {
-                openSection(currentSection - 1);
-            }
-        });
-
-
-    // ==========================================
-    // 33. DASHBOARD BUTTON
-    // ==========================================
-
-    document.getElementById("backDashboardButton")
-        .addEventListener("click", function () {
-            saveSection();
-            showDashboard();
-        });
-
-
-    // ==========================================
-    // 34. START WEBSITE
-    // ==========================================
-
-    loadData();
-
-    if (appData.patient && appData.patient.name) {
-        fillPatientForm();
-        showDashboard();
-    } else {
-        showScreen("registrationScreen");
-    }
-
-});
+    });
